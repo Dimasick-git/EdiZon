@@ -26,7 +26,7 @@ jobs:
 
       - name: Configure git
         run: |
-          git config user.email "dimaorynchukk@gmail.com"
+          git config user.email "Dimasick-git@users.noreply.github.com"
           git config user.name "Dimasick-git"
 
       - name: Add upstream remote
