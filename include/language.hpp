@@ -1,47 +1,24 @@
 #pragma once
 
-#include <cstdio>
-#include <sys/stat.h>
+#include <string>
+
+#include <global_vars.hpp>
+#include <ini_funcs.hpp>
 
 namespace edz::language {
 
-#ifndef EDIZON_LANGUAGE_PATH
-#define EDIZON_LANGUAGE_PATH "/config/edizon/language.ini"
-#endif
-
-inline constexpr const char* config_path = EDIZON_LANGUAGE_PATH;
-
-// Fresh installations always start in Russian. The user's choice is restored
-// only when a valid language preference was previously saved.
-inline bool russian = true;
+// EdiZon speaks the language picked in the Ryzhand menu, the one the library uses for its own strings (On/Off,
+// Back, OK): default_lang in /config/ryazhahand/config.ini. EdiZon has Russian and English texts: Russian for
+// "ru", English for any other language and when the key is missing (the library falls back to English as well).
+inline bool russian = false;
 
 inline bool is_russian() {
     return russian;
 }
 
-inline void set_russian(bool value) {
-    russian = value;
-}
-
 inline void load() {
-    FILE* file = std::fopen(config_path, "r");
-    if (!file) return;
-
-    char value[8] = {};
-    if (std::fscanf(file, "language=%7s", value) == 1)
-        russian = !(value[0] == 'e' || value[0] == 'E');
-    std::fclose(file);
-}
-
-inline void save() {
-    ::mkdir("/config", 0777);
-    ::mkdir("/config/edizon", 0777);
-
-    FILE* file = std::fopen(config_path, "w");
-    if (!file) return;
-
-    std::fprintf(file, "language=%s\n", russian ? "ru" : "en");
-    std::fclose(file);
+    russian = ult::parseValueFromIniSection(ult::RYZHAND_CONFIG_INI_PATH, ult::RYZHAND_PROJECT_NAME,
+                                            ult::DEFAULT_LANG_STR) == "ru";
 }
 
 } // namespace edz::language

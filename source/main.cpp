@@ -97,13 +97,6 @@ public:
         });
         list->addItem(statsItem);
 
-        auto langItem = new tsl::elm::CompactToggleListItem(tr("Language", "Язык"), edz::language::is_russian());
-        langItem->setStateChangedListener([](bool state) {
-            edz::language::set_russian(state);
-            edz::language::save();
-        });
-        list->addItem(langItem);
-
         //list->disableCaching();
         rootFrame->setContent(list);
         return rootFrame;
