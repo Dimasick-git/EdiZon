@@ -1,6 +1,6 @@
 # EdiZon Overlay
 
-Оверлей для Nintendo Switch под Atmosphere: позволяет включать и выключать загруженные читы и просматривать системную информацию (температуры CPU и PCB, частоты CPU/GPU/памяти и сетевое подключение). Текущая версия — **1.0.19**. [Скачать архив EdiZon-Overlay.zip](https://github.com/Dimasick-git/EdiZon/releases/latest).
+Оверлей для Nintendo Switch под Atmosphere: позволяет включать и выключать загруженные читы и просматривать системную информацию (температуры CPU и PCB, частоты CPU/GPU/памяти и сетевое подключение). Текущая версия — **1.0.20**. [Скачать архив EdiZon-Overlay.zip](https://github.com/Dimasick-git/EdiZon/releases/latest).
 
 ## Установка
 
